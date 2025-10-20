@@ -13,10 +13,6 @@ export async function getPullRequest(octokit: Octokit, owner: string, repo: stri
   return data;
 }
 
-export async function getChangedFiles(octokit: Octokit, owner: string, repo: string, pull_number: number) {
-    const { data } = await octokit.pulls.listFiles({ owner, repo, pull_number, per_page: 100 });
-    return data;
-}
 
 export async function getDiff(octokit: Octokit, owner: string, repo: string, base_sha: string, head_sha: string) {
     const { data } = await octokit.repos.compareCommits({ owner, repo, base: base_sha, head: head_sha });
@@ -39,17 +35,6 @@ export async function updateComment(octokit: Octokit, owner: string, repo: strin
     await octokit.issues.updateComment({ owner, repo, comment_id, body: taggedBody });
 }
 
-export async function postReviewComments(octokit: Octokit, owner: string, repo: string, pull_number: number, comments: any[]) {
-  if (comments.length > 0) {
-    await octokit.pulls.createReview({
-      owner,
-      repo,
-      pull_number,
-      comments,
-      event: 'COMMENT'
-    });
-  }
-}
 
 export async function addLabel(octokit: Octokit, owner: string, repo: string, issue_number: number) {
     try {
